@@ -44,7 +44,7 @@ jobs:
       - name: Code coverage summary report
         uses: irongut/CodeCoverageSummary@v1.3.0
         with:
-          filename: merged/**/coverage.cobertura.xml
+          filename: merged/Cobertura.xml
           format: markdown
 
       - name: Add Coverage PR Comment
