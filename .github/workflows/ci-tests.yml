@@ -41,5 +41,15 @@ jobs:
           targetdir: "merged/"
           reporttypes: "Cobertura"
 
-      # TODO - which action / tool to use to publish code coverage results?
-      # - name: Publish code coverage results
+      - name: Code coverage summary report
+        uses: irongut/CodeCoverageSummary@v1.3.0
+        with:
+          filename: merged/**/coverage.cobertura.xml
+          format: markdown
+
+      - name: Add Coverage PR Comment
+        uses: marocchino/sticky-pull-request-comment@v2
+        if: github.event_name == 'pull_request'
+        with:
+          recreate: true
+          path: code-coverage-results.md
