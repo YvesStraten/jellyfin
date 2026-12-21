@@ -46,6 +46,7 @@ jobs:
         with:
           filename: merged/Cobertura.xml
           format: markdown
+          output: file
 
       - name: Add Coverage PR Comment
         uses: marocchino/sticky-pull-request-comment@v2
