@@ -1,4 +1,6 @@
 name: Tests
+permissions:
+  pull-requests: write
 on:
   push:
     branches:
@@ -36,10 +38,29 @@ jobs:
 
       - name: Merge code coverage results
         uses: danielpalme/ReportGenerator-GitHub-Action@861674232075b2c6bd1405a04c4bb9b150653e81 # v5.5.12
+        if: runner.os == 'Linux'
         with:
           reports: "**/coverage.cobertura.xml"
           targetdir: "merged/"
           reporttypes: "Cobertura"
 
-      # TODO - which action / tool to use to publish code coverage results?
-      # - name: Publish code coverage results
+      - name: Code coverage summary report
+        uses: irongut/CodeCoverageSummary@v1.3.0
+        if: runner.os == 'Linux'
+        with:
+          filename: merged/Cobertura.xml
+          format: markdown
+          output: file
+
+      - name: Add Coverage PR Comment
+        uses: marocchino/sticky-pull-request-comment@v2
+        if: github.event_name == 'pull_request' && runner.os == 'Linux'
+        with:
+          recreate: true
+          path: code-coverage-results.md
+          message: |
+            Code coverage results
+            ---
+            ```
+            {{{content}}}
+            ```
