@@ -61,4 +61,6 @@ jobs:
           message: |
             Code coverage results
             ---
+            ```
             {{{content}}}
+            ```
