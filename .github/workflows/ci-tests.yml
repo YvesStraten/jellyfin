@@ -36,6 +36,10 @@ jobs:
           --settings tests/coverletArgs.runsettings
           --verbosity minimal
 
+  coverage-reporting:
+    needs: run-tests
+    runs-on: ubuntu-latest
+    steps:
       - name: Merge code coverage results
         uses: danielpalme/ReportGenerator-GitHub-Action@861674232075b2c6bd1405a04c4bb9b150653e81 # v5.5.12
         with:
@@ -56,3 +60,6 @@ jobs:
         with:
           recreate: true
           path: code-coverage-results.md
+          message: |
+            # Code coverage results
+            {{{content}}}
