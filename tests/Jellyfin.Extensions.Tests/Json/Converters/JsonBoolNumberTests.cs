@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using FsCheck;
 using FsCheck.Fluent;
@@ -40,6 +41,6 @@ namespace Jellyfin.Extensions.Tests.Json.Converters
 
         [Property]
         public Property Deserialize_NonZeroInt_True(NonZeroInt input)
-            => JsonSerializer.Deserialize<bool>(input.ToString(), _jsonOptions).ToProperty();
+            => JsonSerializer.Deserialize<bool>(input.Get.ToString(CultureInfo.InvariantCulture), _jsonOptions).ToProperty();
     }
 }

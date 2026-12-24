@@ -637,4 +637,15 @@ public class UserController : BaseJellyfinApiController
 
         return result;
     }
+
+    private sealed record UserFilter
+    {
+        public bool? IsHidden { get; set; }
+
+        public bool? IsDisabled { get; set; }
+
+        public bool FilterByDevice { get; set; }
+
+        public bool FilterByNetwork { get; set; }
+    }
 }
